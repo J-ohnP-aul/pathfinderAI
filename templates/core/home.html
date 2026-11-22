@@ -1,81 +1,129 @@
 {% extends 'base.html' %}
 
+{% block title %}Find places near you — PathfinderAI{% endblock %}
+
 {% block extra_head %}
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 {% endblock %}
 
 {% block content %}
-<main class="discover-page">
-  <header class="discover-intro">
-    <p class="eyebrow">01 / Route intelligence</p>
-    <h1>Make a move.</h1>
-    <p class="lede">Tell Pathfinder where you are and what you have to work with. We will return a short list of places worth the trip.</p>
-  </header>
+<section class="tool-hero">
+  <div class="wrap">
+    <header class="discover-intro">
+      <p class="eyebrow"><strong>Nairobi</strong> &middot; day-trip finder</p>
+      <h1>Find your next place in Nairobi</h1>
+      <p class="lede">Say where you're starting, what you can spend, and how long you have — PathfinderAI ranks the places that fit and draws them on one map.</p>
+    </header>
 
-  <section class="panel search-panel" aria-labelledby="search-heading">
-    <span class="panel-label" id="search-heading">Build your brief</span>
-    <form method="post" id="discovery-form">
+    <form method="post" id="discovery-form" class="brief-form">
     {% csrf_token %}
     {{ form.non_field_errors }}
-    <div class="form-group">
-      {{ form.location_name.label_tag }}
-      <div class="location-row">
-        {{ form.location_name }}
-        <button type="button" id="use-location">Use GPS</button>
-      </div>
-      <small>{{ form.location_name.help_text }}</small>
-      <small id="location-status">Location permission is optional. It works on localhost or over HTTPS.</small>
-    </div>
-    {{ form.latitude }}
-    {{ form.longitude }}
-    <div class="coordinate-help">
-      <small>Or enter both coordinates manually if location access is unavailable.</small>
-    </div>
-    {% for field in form %}
-      {% if field.name != 'location_name' and field.name != 'latitude' and field.name != 'longitude' %}
-        <div class="form-group">
-          {{ field.label_tag }}
-          {{ field }}
-          {{ field.errors }}
+    <div class="brief-grid">
+      <div class="form-group field-location">
+        {{ form.location_name.label_tag }}
+        <div class="location-row split">
+          {{ form.location_name }}
+          <button type="button" id="use-location" class="secondary-action">Use my location</button>
         </div>
+        <small>{{ form.location_name.help_text }}</small>
+        <small id="location-status">Location permission is optional. It works on localhost or over HTTPS.</small>
+        {{ form.location_name.errors }}
+      </div>
+      {% if form.latitude.errors or form.longitude.errors %}
+      <details class="coords-details" open>
+      {% else %}
+      <details class="coords-details">
       {% endif %}
-    {% endfor %}
-    <button class="primary-action" type="submit">Find places &rarr;</button>
-    </form>
-  </section>
-
-  <section class="results-panel" aria-labelledby="results-heading">
-    <div class="results-heading">
-      <h2 id="results-heading">Nearby places</h2>
-      {% if places %}<p>{{ places|length }} signal{{ places|length|pluralize }} found</p>{% endif %}
+        <summary>Enter coordinates manually</summary>
+        <div class="coordinate-row">
+          <div class="form-group field">
+            <label for="id_latitude">Latitude</label>
+            {{ form.latitude }}
+            {{ form.latitude.errors }}
+          </div>
+          <div class="form-group field">
+            <label for="id_longitude">Longitude</label>
+            {{ form.longitude }}
+            {{ form.longitude.errors }}
+          </div>
+        </div>
+        <small class="coordinate-help">For example −1.27 and 36.82, when location access is unavailable.</small>
+      </details>
+      {% for field in form %}
+        {% if field.name != 'location_name' and field.name != 'latitude' and field.name != 'longitude' %}
+          <div class="form-group field">
+            {{ field.label_tag }}
+            {{ field }}
+            {{ field.errors }}
+          </div>
+        {% endif %}
+      {% endfor %}
+      <div class="brief-submit">
+        <button class="primary-action" type="submit">Find places</button>
+      </div>
     </div>
+    </form>
+  </div>
+</section>
+
+<section class="map-section" aria-label="Map of the area">
+  <div class="wrap">
     <div id="current-location-map" class="discovery-map" style="display: none;"></div>
     {% if map_data %}
       {{ map_data|json_script:"discovery-map-data" }}
-      <a class="map-data-link" href="{{ map_data.iframe_url }}">Open map data</a>
+      <div class="map-foot">
+        <a class="mono" href="{{ map_data.iframe_url }}">View this map on OpenStreetMap</a>
+      </div>
     {% endif %}
+  </div>
+</section>
+
+<section class="results-section" aria-labelledby="results-heading">
+  <div class="wrap">
+    <div class="results-heading">
+      <h2 id="results-heading">What's nearby</h2>
+      {% if places %}<p class="count">{{ places|length }} matching place{{ places|length|pluralize }}</p>{% endif %}
+    </div>
 
     {% if form.is_bound and not places %}
-      <p class="empty-state">No matching places were found. Try a larger budget, more time, or a different category.</p>
+      {% if matches_area %}
+        <p class="empty-state">No places matched this brief. Try a larger budget, more time, or a different category.</p>
+      {% else %}
+        <p class="empty-state">We couldn't reach live place data for this area. Pathfinder's offline catalog covers Nairobi — try a Nairobi location, or search again in a moment.</p>
+      {% endif %}
     {% endif %}
 
     {% if places %}
-      {% if summary %}<p class="summary">{{ summary }}</p>{% endif %}
-      {% if ai_status %}<small>{{ ai_status }}</small>{% endif %}
+      {% if summary %}
+        <p class="summary"><span class="summary-label">AI summary</span>{{ summary }}</p>
+        {% if ai_status %}<small>{{ ai_status }}</small>{% endif %}
+      {% elif ai_status %}
+        <small>{{ ai_status }}</small>
+      {% endif %}
       <div class="place-list">
       {% for place in places %}
         <article class="place-card">
-          <header><h3>{{ place.name }}</h3><span class="score">{{ place.recommendation_score }}% match</span></header>
-          <p>{{ place.description }}</p>
-          <p>{{ place.reason }}</p>
-          <p class="place-meta">{{ place.distance_km }} km away / KSh {{ place.estimated_cost }} / {{ place.visit_duration_minutes }} min</p>
-          <p class="place-meta">{{ place.address }} / {{ place.opening_info }}</p>
+          <span class="rank" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+          <header>
+            <h3>{{ place.name }}</h3>
+          </header>
+          <div class="body">
+            <p class="reason">{{ place.reason }}</p>
+            <p>{{ place.description }}</p>
+            <p class="place-meta">{{ place.distance_km }} km<span class="sep">&middot;</span>KSh {{ place.estimated_cost }}<span class="sep">&middot;</span>{{ place.visit_duration_minutes }} min</p>
+            <p class="place-meta">{{ place.address }}<span class="sep">&middot;</span>{{ place.opening_info }}</p>
+          </div>
+          <div class="score">
+            <span class="score-value">{{ place.recommendation_score }}% match</span>
+            <span class="score-meter"><span class="score-fill" style="width: {{ place.recommendation_score }}%"></span></span>
+          </div>
         </article>
       {% endfor %}
       </div>
     {% endif %}
-  </section>
-</main>
+    <button type="button" id="run-again" class="secondary-action results-close">Run another search</button>
+  </div>
+</section>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
@@ -97,8 +145,10 @@
 
     mapContainer.style.display = 'block';
     currentMap = L.map('current-location-map').setView([latitude, longitude], 13);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap contributors'
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+      subdomains: 'abcd',
+      maxZoom: 19
     }).addTo(currentMap);
     currentMarker = L.marker([latitude, longitude]).addTo(currentMap);
   }
@@ -118,7 +168,7 @@
 
   function addPlaceMarkers(places) {
     if (!currentMap) return;
-    
+
     placeMarkers.forEach(marker => currentMap.removeLayer(marker));
     placeMarkers = [];
 
@@ -130,7 +180,7 @@
           iconSize: [140, 30],
           iconAnchor: [70, 15],
         });
-        
+
         const marker = L.marker([place.latitude, place.longitude], { icon: labelIcon })
           .addTo(currentMap)
           .bindPopup(`<b>${place.name}</b><br>${place.address || ''}<br>Score: ${place.recommendation_score}%`);
@@ -219,6 +269,14 @@
   const placesData = mapData?.places || [];
   if (placesData.length > 0 && !Number.isNaN(currentLatitude) && !Number.isNaN(currentLongitude)) {
     setTimeout(() => addPlaceMarkers(placesData), 100);
+  }
+
+  const againButton = document.getElementById('run-again');
+  if (againButton) {
+    againButton.addEventListener('click', () => {
+      form.scrollIntoView({ behavior: 'smooth' });
+      locationNameInput.focus({ preventScroll: true });
+    });
   }
 </script>
 {% endblock %}

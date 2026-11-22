@@ -10,7 +10,7 @@ from .forms import DiscoveryForm, UserPreferenceForm
 from .models import UserPreference
 import os
 
-from .place_service import GeminiPlaceProvider, OllamaPlaceProvider, LocalPlaceProvider, discover_places, geocode_ip_location, PlaceProvider
+from .place_service import GeminiPlaceProvider, OllamaPlaceProvider, OpenStreetMapPlaceProvider, LocalPlaceProvider, FallbackPlaceProvider, discover_places, geocode_ip_location, PlaceProvider
 from .recommendation_service import rank_recommendations
 from AI.ll_service import generate_general_summary
 
@@ -19,8 +19,15 @@ if provider_name == 'gemini':
     place_provider = GeminiPlaceProvider()
 elif provider_name == 'ollama':
     place_provider = OllamaPlaceProvider()
+elif provider_name == 'osm':
+    place_provider = OpenStreetMapPlaceProvider()
 else:
     place_provider = LocalPlaceProvider()
+
+# The offline catalog covers Nairobi only; anywhere else falls back to live
+# OpenStreetMap results before the search gives up.
+if isinstance(place_provider, LocalPlaceProvider):
+    place_provider = FallbackPlaceProvider(place_provider, OpenStreetMapPlaceProvider())
 
 def home(request):
     form = DiscoveryForm(request.POST or None)
@@ -54,8 +61,9 @@ def home(request):
             })
 
         preferences = getattr(request.user, 'preferences', None)
+        raw_places = place_provider.nearby(latitude, longitude)
         places = rank_recommendations(
-            place_provider.nearby(latitude, longitude),
+            raw_places,
             latitude,
             longitude,
             preferences.interests if preferences else [],
@@ -79,13 +87,21 @@ def home(request):
                 'marker': f"{latitude},{longitude}",
             }),
         }
+        matches_area = bool(raw_places)
+    else:
+        matches_area = True
     return render(request, 'core/home.html', {
         'form': form,
         'places': places,
         'summary': summary,
         'ai_status': ai_status,
         'map_data': map_data,
+        'matches_area': matches_area,
     })
+
+
+def health(request):
+    return JsonResponse({'status': 'ok'})
 
 
 def answer(request):

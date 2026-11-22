@@ -13,7 +13,7 @@ def register_view(request):
         if form.is_valid():
             user = form.save()
             login(request, user)
-            messages.success(request, 'Registration successful. You can now log in.')
+            messages.success(request, 'Welcome to PathfinderAI. Your account is ready.')
             return redirect('core:home')
     else:
         form = RegisterForm()
@@ -27,7 +27,7 @@ def login_view(request):
         user = authenticate(request, username=username, password=password)
         if user is not None:
             login(request, user)
-            messages.success(request, 'Login successful.')
+            messages.success(request, 'You are logged in.')
             return redirect('core:home')
         else:
             messages.error(request, 'Invalid username or password.')
@@ -35,5 +35,5 @@ def login_view(request):
 
 def logout_view(request):
     logout(request)
-    messages.success(request, 'logout successfull !!')
-    return redirect('home')
+    messages.success(request, 'You are logged out.')
+    return redirect('core:home')

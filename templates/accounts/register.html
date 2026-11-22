@@ -1,53 +1,29 @@
 {% extends 'base.html' %}
+
+{% block title %}Create your account — PathfinderAI{% endblock %}
+
 {% block content %}
 <section class="auth-section">
-  <div class="container">
-    <div class="row justify-content-center align-items-center">
-      <div class="col-lg-6">
-        <div class="auth-card">
-          <div class="auth-header text-center">
-            <div class="auth-logo">PA</div>
-            <h1>Create Account</h1>
-            <p>Create your account to get started.</p>
-          </div>
-
-          <!-- Form -->
-          <form method="POST" class="auth-form">
-            {% csrf_token %}
-
-            {% for field in form %}
-              <div class="auth-group">
-                <label class="auth-label">
-                  {{ field.label }}
-                </label>
-                {{ field }}
-
-                {% if field.help_text %}
-                  <small class="auth-help">
-                    {{ field.help_text }}
-                  </small>
-                {% endif %}
-
-                {% if field.errors %}
-                  <div class="auth-error">
-                    {{ field.errors }}
-                  </div>
-                {% endif %}
-              </div>
-            {% endfor %}
-
-            <button type="submit" class="auth-btn">
-              Create Account
-            </button>
-          </form>
-
-          <div class="auth-footer text-center">
-            <p>Already have an account?</p>
-            <a href="/accounts/login/">Sign In</a>
-          </div>
-        </div>
+  <header>
+    <h1>Create your account</h1>
+    <p class="lede">An account keeps your preferences, so every search is already shaped for you.</p>
+  </header>
+  <form method="POST" class="auth-card">
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="auth-group">
+        {{ field.label_tag }}
+        {{ field }}
+        {% if field.help_text %}
+          <small>{{ field.help_text }}</small>
+        {% endif %}
+        {% if field.errors %}
+          <p class="field-errors">{{ field.errors }}</p>
+        {% endif %}
       </div>
-    </div>
-  </div>
+    {% endfor %}
+    <button type="submit" class="primary-action">Create account</button>
+    <p class="auth-foot">Already registered? <a href="{% url 'accounts:login' %}">Log in</a></p>
+  </form>
 </section>
 {% endblock %}

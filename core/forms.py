@@ -22,8 +22,8 @@ class DiscoveryForm(forms.Form):
     location_name = forms.CharField(max_length=120, required=False, initial='Current location', help_text='Type a place, such as Nairobi CBD, or enter coordinates below.')
     latitude = forms.FloatField(label='Latitude', required=False, help_text='Example: -1.27')
     longitude = forms.FloatField(label='Longitude', required=False, help_text='Example: 36.82')
-    budget = forms.IntegerField(min_value=0, initial=3000)
-    available_time_minutes = forms.IntegerField(min_value=1, initial=240)
+    budget = forms.IntegerField(min_value=0, initial=3000, label='Budget (KSh)')
+    available_time_minutes = forms.IntegerField(min_value=1, initial=240, label='Time available (min)')
     category = forms.ChoiceField(choices=CATEGORY_CHOICES, required=False)
 
     def clean(self):

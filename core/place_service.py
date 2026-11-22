@@ -125,8 +125,29 @@ class LocalPlaceProvider:
         return sorted(results, key=lambda place: distance_km(latitude, longitude, place.latitude, place.longitude))
 
 
+class FallbackPlaceProvider:
+    """Primary provider first; when it serves nothing for this area, try the secondary."""
+
+    def __init__(self, primary: PlaceProvider, secondary: PlaceProvider):
+        self.primary = primary
+        self.secondary = secondary
+
+    def nearby(self, latitude: float, longitude: float, radius_km: float = 15) -> list[Place]:
+        places = self.primary.nearby(latitude, longitude, radius_km)
+        if places:
+            return places
+        return self.secondary.nearby(latitude, longitude, radius_km)
+
+
 class OpenStreetMapPlaceProvider:
     """Fetch nearby mapped places from the free Overpass API."""
+
+    # The main endpoint is often at capacity; rotate across public mirrors.
+    OVERPASS_ENDPOINTS = (
+        'https://overpass-api.de/api/interpreter',
+        'https://overpass.kumi.systems/api/interpreter',
+        'https://overpass.private.coffee/api/interpreter',
+    )
 
     def __init__(self, fallback: PlaceProvider | None = None):
         self.fallback = fallback or LocalPlaceProvider()
@@ -139,26 +160,31 @@ class OpenStreetMapPlaceProvider:
           nwr(around:{radius_m},{latitude},{longitude})[leisure~"park|garden|nature_reserve|sports_centre"];
           nwr(around:{radius_m},{latitude},{longitude})[shop];
         );out center tags;'''
-        request = Request(
-            'https://overpass-api.de/api/interpreter',
-            data=query.encode(),
-            headers={'User-Agent': os.getenv('OSM_USER_AGENT', 'PathfinderAI/1.0')},
-        )
-        try:
-            with urlopen(request, timeout=15) as response:
-                elements = json.load(response).get('elements', [])
-            places = [place_from_osm_data(item) for item in elements]
-            places = [
-                place for place in places
-                if place is not None
-                and distance_km(latitude, longitude, place.latitude, place.longitude) <= radius_km
-            ]
-            if places:
-                return sorted(places, key=lambda place: distance_km(
-                    latitude, longitude, place.latitude, place.longitude,
-                ))
-        except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError):
-            pass
+        elements = None
+        for endpoint in self.OVERPASS_ENDPOINTS:
+            request = Request(
+                endpoint,
+                data=query.encode(),
+                headers={'User-Agent': os.getenv('OSM_USER_AGENT', 'PathfinderAI/1.0')},
+            )
+            try:
+                with urlopen(request, timeout=12) as response:
+                    elements = json.load(response).get('elements', [])
+                break
+            except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError):
+                continue
+        if elements is None:
+            return self.fallback.nearby(latitude, longitude, radius_km)
+        places = [place_from_osm_data(item) for item in elements]
+        places = [
+            place for place in places
+            if place is not None
+            and distance_km(latitude, longitude, place.latitude, place.longitude) <= radius_km
+        ]
+        if places:
+            return sorted(places, key=lambda place: distance_km(
+                latitude, longitude, place.latitude, place.longitude,
+            ))
         return self.fallback.nearby(latitude, longitude, radius_km)
 
 

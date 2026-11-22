@@ -25,7 +25,7 @@ services:
         value: "gemini"
       - key: OSM_USER_AGENT
         value: "PathfinderAI/1.0"
-    healthCheckPath: /
+    healthCheckPath: /health/
     autoDeploy: true
 
 databases:
