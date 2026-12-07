@@ -257,8 +257,8 @@
         longitudeInput.value = longitude;
         locationNameInput.value = 'Current location';
         updateLeafletMap(latitude, longitude);
-        locationStatus.textContent = 'Location found. Finding places...';
-        form.requestSubmit();
+        locationButton.disabled = false;
+        locationStatus.textContent = 'Location found. Press “Find places” when you’re ready to search.';
       },
       async (error) => {
         locationButton.disabled = false;
