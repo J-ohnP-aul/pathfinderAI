@@ -160,9 +160,8 @@
     if (mapFallback) mapFallback.hidden = true;
     mapContainer.style.display = 'block';
     currentMap = L.map('current-location-map').setView([latitude, longitude], 13);
-    const tiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-      subdomains: 'abcd',
+    const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>',
       maxZoom: 19
     }).addTo(currentMap);
     let tileLoaded = false;

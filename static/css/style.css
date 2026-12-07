@@ -51,11 +51,6 @@ label { display: block; margin-bottom: 7px; color: #242424; font-size: .75rem; f
 .site-header nav a:hover, .site-header nav a[aria-current="page"] { color: var(--red); }
 .site-header nav .nav-cta { min-height: 40px; padding: 0 18px; color: var(--paper); background: var(--red-dark); border: 1px solid var(--red-dark); }
 .site-header nav .nav-cta:hover { color: var(--paper); background: var(--black); border-color: var(--red); }
-.install-control { position: relative; display: inline-flex; align-items: center; }
-.install-app-button { min-height: 40px; padding: 0 13px; color: var(--paper); background: transparent; border: 1px solid var(--red); font: 700 .72rem/1 var(--font-mono); text-transform: uppercase; }
-.install-app-button:hover:not(:disabled) { color: var(--paper); background: var(--red); }
-.install-app-button:disabled { color: var(--concrete); border-color: #555; cursor: default; }
-.install-help:not([hidden]) { position: absolute; z-index: 20; top: calc(100% + 10px); right: 0; width: min(280px, 80vw); padding: 12px; color: var(--paper); background: var(--black); border: 1px solid var(--red); box-shadow: 0 8px 20px rgba(0,0,0,.25); font-size: .76rem; line-height: 1.5; }
 .nav-user { color: #c6c6c6; font: .69rem var(--font-mono); }
 .nav-user strong { color: var(--paper); }
 .site-main { min-height: 64vh; }
@@ -201,7 +196,6 @@ button:disabled { cursor: wait; opacity: .65; transform: none; }
   .brand { gap: 8px; font-size: 1.05rem; }
   .brand-mark { width: 28px; height: 28px; }
   .site-header nav { flex: 0 0 auto; gap: 8px; font-size: .72rem; }
-  .install-app-button { min-height: 38px; padding-inline: 8px; font-size: .64rem; }
   .brand { font-size: .98rem; }
   .site-header nav .nav-cta { min-height: 38px; padding-inline: 12px; }
   .tool-hero { min-height: 0; }

@@ -59,8 +59,12 @@ def service_worker(request):
     worker_source = worker_path.read_text(encoding='utf-8')
     asset_urls = [staticfiles_storage.url(path) for path in PWA_STATIC_ASSETS]
     offline_html = render_to_string('core/offline.html', request=request)
-    cache_material = '\n'.join([*asset_urls, offline_html])
-    cache_version = hashlib.sha256(cache_material.encode('utf-8')).hexdigest()[:12]
+    cache_digest = hashlib.sha256()
+    for asset_path, asset_url in zip(PWA_STATIC_ASSETS, asset_urls):
+        cache_digest.update(asset_url.encode('utf-8'))
+        cache_digest.update((Path(settings.BASE_DIR) / 'static' / asset_path).read_bytes())
+    cache_digest.update(offline_html.encode('utf-8'))
+    cache_version = cache_digest.hexdigest()[:12]
     worker_source = worker_source.replace('__PRECACHE_ASSET_URLS__', json.dumps(asset_urls))
     worker_source = worker_source.replace('__CACHE_VERSION__', cache_version)
     response = HttpResponse(worker_source, content_type='application/javascript; charset=utf-8')
