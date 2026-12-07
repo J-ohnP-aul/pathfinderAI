@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "29ef4ecc-6353-4cec-bac9-a1f57ebb52b4",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/noble/Desktop/python/pathfinderAI/.archify/architecture-pathfinder-runtime-20261007-120000/candidate.json",
+  "output": "/home/noble/Desktop/python/pathfinderAI/.archify/architecture-pathfinder-runtime-20261007-120000/pathfinder-runtime.html",
+  "specification": {
+    "sha256": "f84df3edc5ccae4c1928fbe360d701cf5ef22ac67d625899d9fb39b763b1f6ec",
+    "bytes": 11712
+  },
+  "artifact": {
+    "sha256": "49fd43dc0b823b89b6111aea1eed32a423e7ddc1fd341e8762400778ca4ccd27",
+    "bytes": 786348
+  }
+}

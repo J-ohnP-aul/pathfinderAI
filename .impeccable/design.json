@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T13:05:43Z",
+  "title": "Design System: PathfinderAI",
+  "extensions": {
+    "typographyMeta": {
+      "display": { "displayName": "Barlow Condensed", "purpose": "Primary headings and large editorial emphasis." },
+      "body": { "displayName": "DM Sans", "purpose": "Readable instructions, descriptions, and form content." },
+      "mono": { "displayName": "IBM Plex Mono", "purpose": "Small labels and measured location data." }
+    },
+    "shadows": [
+      { "name": "map-marker", "value": "0 2px 7px rgba(0,0,0,.25)", "purpose": "Separate map labels from the underlying tiles." }
+    ],
+    "motion": [
+      { "name": "control-hover", "value": "150ms ease", "purpose": "Short button color and position feedback." },
+      { "name": "image-hover", "value": "650ms cubic-bezier(.2,.75,.2,1)", "purpose": "Subtle architectural image zoom on hover." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "1000px" },
+      { "name": "stack", "value": "760px" },
+      { "name": "phone", "value": "520px" }
+    ],
+    "narrative": {
+      "northStar": "The Redline Field Instrument",
+      "overview": "PathfinderAI pairs the clarity of a working discovery tool with the tension of an architectural print. The search stays first: heavy condensed type establishes the task, then a monochrome city image and sharp red geometry create a distinctive frame around the controls. Results use quiet rows so that place names, match reasons, and measured details remain easy to compare.\n\nThe system carries the same visual language into account and preference forms, where photography supports the page without competing with the work. Red marks action, selection, and key editorial emphasis. All navigation, forms, maps, status messages, and result content remain conventional and readable.",
+      "keyCharacteristics": [
+        "Signal red used for primary actions, focus, and selected emphasis.",
+        "Architectural photography treated in monochrome with selective red geometry.",
+        "Condensed uppercase display type paired with a calm sans-serif and measurement mono.",
+        "Square controls, visible borders, and flat surfaces."
+      ],
+      "rules": [
+        { "name": "The Red Has a Job Rule", "body": "Reserve signal red for actions, focus, active states, and a few large editorial marks; keep long reading copy black or paper.", "section": "colors" },
+        { "name": "The Instrument First Rule", "body": "Keep the primary form and its submit action in the first visual hierarchy; images and typography frame the task.", "section": "layout" }
+      ],
+      "dos": [
+        "Do keep the location, budget, available time, and category controls visible and clearly labeled.",
+        "Do preserve the existing map, location permission feedback, validation messages, and ranked-result content.",
+        "Do use signal red consistently for the main action, keyboard focus, active states, and short emphasis.",
+        "Do let result rows and account forms breathe against the page ground."
+      ],
+      "donts": [
+        "Don't put display text over form controls or obscure important image content with decorative geometry.",
+        "Don't add colors outside the black, paper, concrete, gray, and red family.",
+        "Don't round controls, add soft card shadows, or turn operational screens into posters."
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary form action in signal red.",
+      "html": "<button class=\"ds-button\" type=\"button\">FIND PLACES</button>",
+      "css": ".ds-button { min-height: 46px; padding: 10px 17px; color: var(--paper, #F2F0EB); background: var(--red, #E10600); border: 1px solid var(--red, #E10600); border-radius: 0; font: 700 19px/1.2 'DM Sans', Arial, sans-serif; letter-spacing: .04em; text-transform: uppercase; transition: transform .15s ease, background-color .15s ease; } .ds-button:hover { background: var(--red-dark, #b90b07); transform: translateY(-2px); } .ds-button:focus-visible { outline: 3px solid var(--red, #E10600); outline-offset: 3px; } .ds-button:active { transform: translateY(0); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined location or secondary action.",
+      "html": "<button class=\"ds-button-secondary\" type=\"button\">USE MY LOCATION</button>",
+      "css": ".ds-button-secondary { min-height: 46px; padding: 10px 17px; color: var(--black, #080808); background: transparent; border: 1px solid var(--black, #080808); border-radius: 0; font: 700 19px/1.2 'DM Sans', Arial, sans-serif; letter-spacing: .04em; text-transform: uppercase; transition: transform .15s ease, background-color .15s ease, color .15s ease; } .ds-button-secondary:hover { color: var(--paper, #F2F0EB); background: var(--black, #080808); transform: translateY(-2px); } .ds-button-secondary:focus-visible { outline: 3px solid var(--red, #E10600); outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-default",
+      "description": "Square location and constraint fields with an explicit red focus state.",
+      "html": "<label class=\"ds-field\"><span>LOCATION NAME</span><input type=\"text\" value=\"Current location\"></label>",
+      "css": ".ds-field { display: grid; gap: 7px; color: var(--black, #080808); font: 700 .75rem/1.3 'DM Sans', Arial, sans-serif; letter-spacing: .075em; text-transform: uppercase; } .ds-field input { min-height: 48px; padding: 10px 13px; color: var(--black, #080808); background: var(--paper, #F2F0EB); border: 1px solid var(--gray, #777777); border-radius: 0; font: 400 1rem/1.5 'DM Sans', Arial, sans-serif; letter-spacing: 0; text-transform: none; } .ds-field input:focus-visible { border-color: var(--red, #E10600); outline: 2px solid var(--red, #E10600); outline-offset: 1px; }"
+    },
+    {
+      "name": "Primary Navigation",
+      "kind": "nav",
+      "refersTo": "navigation-primary",
+      "description": "Black top rail with wordmark and a clear filled account action.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">PATHFINDERAI</a><a class=\"ds-nav-action\" href=\"#\">LOG IN</a></nav>",
+      "css": ".ds-nav { min-height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; color: var(--paper, #F2F0EB); background: var(--black, #080808); font: 700 1rem/1 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; } .ds-nav a { color: inherit; text-decoration: none; } .ds-nav a:hover { color: var(--red, #E10600); } .ds-nav .ds-nav-action { padding: 12px 18px; color: var(--paper, #F2F0EB); background: var(--red-dark, #b90b07); } .ds-nav .ds-nav-action:focus-visible { outline: 3px solid var(--paper, #F2F0EB); outline-offset: 3px; }"
+    },
+    {
+      "name": "Recommendation Row",
+      "kind": "custom",
+      "refersTo": "recommendation-row",
+      "description": "Place result with a red rank, comparison details, and a distinct match score.",
+      "html": "<article class=\"ds-result\"><span class=\"ds-rank\">01</span><div><h3>Karura Forest</h3><p>Nature · 3.2 km · KSh 500</p></div><strong>92% MATCH</strong></article>",
+      "css": ".ds-result { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: start; padding: 18px 4px; color: var(--paper, #F2F0EB); background: var(--black, #080808); border-top: 1px solid #777; font-family: 'DM Sans', Arial, sans-serif; } .ds-result h3 { margin: 0; font: 700 1.5rem/.96 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; } .ds-result p { margin: 7px 0 0; color: var(--concrete, #BDBDBD); font: .73rem/1.5 'IBM Plex Mono', monospace; } .ds-result .ds-rank, .ds-result strong { color: var(--paper, #F2F0EB); font: 500 .73rem/1.5 'IBM Plex Mono', monospace; } @media (max-width: 760px) { .ds-result { grid-template-columns: 28px 1fr; } .ds-result strong { grid-column: 2; } }"
+    }
+  ]
+}

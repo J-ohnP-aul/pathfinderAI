@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find places near you — PathfinderAI</title>
+    <meta name="description" content="Enter where you are, what you can spend and how long you have. PathfinderAI ranks nearby places and puts them on one map.">
+    <meta name="theme-color" content="#c3d7e5">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f5257'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial, sans-serif' font-size='17' font-weight='700' fill='%23ffffff'%3EP%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..600&amp;family=Geist+Mono:wght@400..500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css?v=3">
+    
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+  </head>
+  <body>
+    <header class="site-header nav">
+      <div class="wrap header-row">
+        <a class="skip-link" href="#main">Skip to content</a>
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">P</span>PathfinderAI</a>
+        <nav aria-label="Primary">
+          
+            <a href="/accounts/register/">Register</a>
+            <a class="nav-cta" href="/accounts/login/">Log in</a>
+          
+        </nav>
+      </div>
+    </header>
+
+    <main class="site-main" id="main">
+      
+      
+      
+<section class="tool-hero">
+  <div class="wrap">
+    <header class="discover-intro">
+      <p class="eyebrow"><strong>Nairobi</strong> · day-trip finder</p>
+      <h1>Find your next place in Nairobi</h1>
+      <p class="lede">Say where you're starting, what you can spend, and how long you have — PathfinderAI ranks the places that fit and draws them on one map.</p>
+    </header>
+
+    <form method="post" id="discovery-form" class="brief-form">
+    <input type="hidden" name="csrfmiddlewaretoken" value="FuawKIQfll5iS8fZAP20sY8AmGCYpPF85HuXJYF8OfJVEZ3JzuSTW1G1IsuvtW5a">
+    
+    <div class="brief-grid">
+      <div class="form-group field-location">
+        <label for="id_location_name">Location name:</label>
+        <div class="location-row split">
+          <input type="text" name="location_name" value="Current location" maxlength="120" aria-describedby="id_location_name_helptext" id="id_location_name">
+          <button type="button" id="use-location" class="secondary-action">Use my location</button>
+        </div>
+        <small>Type a place, such as Nairobi CBD, or enter coordinates below.</small>
+        <small id="location-status">Location permission is optional. It works on localhost or over HTTPS.</small>
+        
+      </div>
+      
+      <details class="coords-details">
+      
+        <summary>Enter coordinates manually</summary>
+        <div class="coordinate-row">
+          <div class="form-group field">
+            <label for="id_latitude">Latitude</label>
+            <input type="number" name="latitude" step="any" aria-describedby="id_latitude_helptext" id="id_latitude">
+            
+          </div>
+          <div class="form-group field">
+            <label for="id_longitude">Longitude</label>
+            <input type="number" name="longitude" step="any" aria-describedby="id_longitude_helptext" id="id_longitude">
+            
+          </div>
+        </div>
+        <small class="coordinate-help">For example −1.27 and 36.82, when location access is unavailable.</small>
+      </details>
+      
+        
+      
+        
+      
+        
+      
+        
+          <div class="form-group field">
+            <label for="id_budget">Budget:</label>
+            <input type="number" name="budget" value="3000" min="0" required="" id="id_budget">
+            
+          </div>
+        
+      
+        
+          <div class="form-group field">
+            <label for="id_available_time_minutes">Available time minutes:</label>
+            <input type="number" name="available_time_minutes" value="240" min="1" required="" id="id_available_time_minutes">
+            
+          </div>
+        
+      
+        
+          <div class="form-group field">
+            <label for="id_category">Category:</label>
+            <select name="category" id="id_category">
+  <option value="" selected="">All categories</option>
+
+  <option value="food">Food</option>
+
+  <option value="nature">Nature</option>
+
+  <option value="history">History</option>
+
+  <option value="culture">Culture</option>
+
+  <option value="adventure">Adventure</option>
+
+  <option value="nightlife">Nightlife</option>
+
+  <option value="shopping">Shopping</option>
+
+  <option value="relaxation">Relaxation</option>
+
+</select>
+            
+          </div>
+        
+      
+      <div class="brief-submit">
+        <button class="primary-action" type="submit">Find places</button>
+      </div>
+    </div>
+    </form>
+  </div>
+</section>
+
+<section class="map-section" aria-label="Map of the area">
+  <div class="wrap">
+    <div id="current-location-map" class="discovery-map" style="display: none;"></div>
+    
+  </div>
+</section>
+
+<section class="results-section" aria-labelledby="results-heading">
+  <div class="wrap">
+    <div class="results-heading">
+      <h2 id="results-heading">What's nearby</h2>
+      
+    </div>
+
+    
+
+    
+    <button type="button" id="run-again" class="secondary-action results-close">Run another search</button>
+  </div>
+</section>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+  const locationButton = document.getElementById('use-location');
+  const locationStatus = document.getElementById('location-status');
+  const latitudeInput = document.getElementById('id_latitude');
+  const longitudeInput = document.getElementById('id_longitude');
+  const locationNameInput = document.getElementById('id_location_name');
+  const form = document.getElementById('discovery-form');
+  const mapContainer = document.getElementById('current-location-map');
+  let currentMap = null;
+  let currentMarker = null;
+  let placeMarkers = [];
+
+  function initLeafletMap(latitude = -1.2833, longitude = 36.8167) {
+    if (!mapContainer || typeof L === 'undefined') {
+      return;
+    }
+
+    mapContainer.style.display = 'block';
+    currentMap = L.map('current-location-map').setView([latitude, longitude], 13);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+      subdomains: 'abcd',
+      maxZoom: 19
+    }).addTo(currentMap);
+    currentMarker = L.marker([latitude, longitude]).addTo(currentMap);
+  }
+
+  function updateLeafletMap(latitude, longitude) {
+    if (!currentMap) {
+      initLeafletMap(latitude, longitude);
+      return;
+    }
+    currentMap.setView([latitude, longitude], 13);
+    if (currentMarker) {
+      currentMarker.setLatLng([latitude, longitude]);
+    } else {
+      currentMarker = L.marker([latitude, longitude]).addTo(currentMap);
+    }
+  }
+
+  function addPlaceMarkers(places) {
+    if (!currentMap) return;
+
+    placeMarkers.forEach(marker => currentMap.removeLayer(marker));
+    placeMarkers = [];
+
+    places.forEach(place => {
+      if (place.latitude && place.longitude) {
+        const labelIcon = L.divIcon({
+          className: 'place-label-marker',
+          html: `<div class="place-marker-label">${place.name}</div>`,
+          iconSize: [140, 30],
+          iconAnchor: [70, 15],
+        });
+
+        const marker = L.marker([place.latitude, place.longitude], { icon: labelIcon })
+          .addTo(currentMap)
+          .bindPopup(`<b>${place.name}</b><br>${place.address || ''}<br>Score: ${place.recommendation_score}%`);
+        placeMarkers.push(marker);
+      }
+    });
+
+    if (placeMarkers.length > 0) {
+      const group = new L.featureGroup([currentMarker, ...placeMarkers]);
+      currentMap.fitBounds(group.getBounds().pad(0.1));
+    }
+  }
+
+  async function locationPermissionState() {
+    if (!navigator.permissions?.query) return null;
+    try {
+      const permission = await navigator.permissions.query({ name: 'geolocation' });
+      return permission.state;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function isSecureContext() {
+    return window.isSecureContext || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  }
+
+  locationButton.addEventListener('click', () => {
+    if (!navigator.geolocation) {
+      locationStatus.textContent = 'Geolocation is unavailable in this browser. Please enter a place name or coordinates manually.';
+      locationButton.disabled = false;
+      return;
+    }
+    if (!isSecureContext()) {
+      locationStatus.textContent = 'Use HTTPS or localhost and allow location access. Otherwise, enter a place name or coordinates manually.';
+      locationButton.disabled = false;
+      return;
+    }
+    locationButton.disabled = true;
+    locationStatus.textContent = 'Requesting your location...';
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const latitude = position.coords.latitude;
+        const longitude = position.coords.longitude;
+        latitudeInput.value = latitude;
+        longitudeInput.value = longitude;
+        locationNameInput.value = 'Current location';
+        updateLeafletMap(latitude, longitude);
+        locationStatus.textContent = 'Location found. Finding places...';
+        form.requestSubmit();
+      },
+      async (error) => {
+        locationButton.disabled = false;
+        let message;
+        if (error.code === error.PERMISSION_DENIED) {
+          const permissionState = await locationPermissionState();
+          if (permissionState === 'denied') {
+            message = 'Location permission denied. Please allow access or enter a place name and coordinates manually.';
+          } else {
+            message = 'Browser blocked location. Please allow access or enter a place name and coordinates manually.';
+          }
+          locationStatus.textContent = message;
+        } else if (error.code === error.POSITION_UNAVAILABLE) {
+          message = 'Position unavailable. Please try again or enter a place name and coordinates manually.';
+          locationStatus.textContent = message;
+        } else if (error.code === error.TIMEOUT) {
+          message = 'Location request timed out. Please try again or enter a place name and coordinates manually.';
+          locationStatus.textContent = message;
+        } else {
+          message = 'Location error. Please try again or enter a place name and coordinates manually.';
+          locationStatus.textContent = message;
+        }
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 }
+    );
+  });
+
+  const mapDataElement = document.getElementById('discovery-map-data');
+  const mapData = mapDataElement ? JSON.parse(mapDataElement.textContent) : null;
+  const currentLatitude = parseFloat(latitudeInput.value || mapData?.latitude || '');
+  const currentLongitude = parseFloat(longitudeInput.value || mapData?.longitude || '');
+  if (!Number.isNaN(currentLatitude) && !Number.isNaN(currentLongitude)) {
+    initLeafletMap(currentLatitude, currentLongitude);
+  }
+
+  const placesData = mapData?.places || [];
+  if (placesData.length > 0 && !Number.isNaN(currentLatitude) && !Number.isNaN(currentLongitude)) {
+    setTimeout(() => addPlaceMarkers(placesData), 100);
+  }
+
+  const againButton = document.getElementById('run-again');
+  if (againButton) {
+    againButton.addEventListener('click', () => {
+      form.scrollIntoView({ behavior: 'smooth' });
+      locationNameInput.focus({ preventScroll: true });
+    });
+  }
+</script>
+
+    </main>
+
+    <footer class="site-footer closing">
+      <div class="wrap">
+        <p class="mono">PathfinderAI — day-trip finder for Nairobi.</p>
+        <p>Place data from OpenStreetMap contributors. Map tiles © CARTO.</p>
+      </div>
+    </footer>
+
+
+</body></html>

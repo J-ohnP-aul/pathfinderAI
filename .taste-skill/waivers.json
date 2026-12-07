@@ -1,0 +1,7 @@
+[
+  {"check": "container-edges", "target": "input#id_location_name", "reason": "The location input shares a deliberate split row with its GPS action button; the pair spans the container lines together."},
+  {"check": "moment-none", "target": "(the page)", "reason": "Server-rendered tool page: its dealt moment is the inverse AI summary dispatch strip, which renders only after a search runs."},
+  {"check": "section-height", "target": "main#main > section.results-section", "reason": "Results section is intentionally sparse before a search; a real search fills it with ranked rows, map and AI summary."},
+  {"check": "no-visual", "target": "main#main > section.tool-hero", "reason": "The hero's visual is the product's own live UI — the discovery brief form; a decorative mock or photo would be filler on a tool."},
+  {"check": "container-edges", "target": "main#main > section.tool-hero > div.wrap", "reason": "The tool hero intentionally holds the intro and the discovery form: for an app page the product's own UI leads, not a marketing text block."}
+]

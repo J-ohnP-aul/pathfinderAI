@@ -1,11 +1,14 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Your preferences — PathfinderAI{% endblock %}
 
 {% block content %}
 <section class="preferences-page">
+  <div class="account-content">
   <header>
     <h1>Your preferences</h1>
+    <p class="eyebrow"><strong>YOUR PROFILE</strong> / PERSONAL SETTINGS</p>
     <p class="lede">Pick what you're into and how you get around — Pathfinder weighs this when ranking places for you.</p>
   </header>
   <form method="post" class="preferences-form">
@@ -22,5 +25,7 @@
       <button type="submit" class="primary-action">Save preferences</button>
     </div>
   </form>
+  </div>
+  <figure class="account-plate" aria-hidden="true"><img src="{% static 'img/urban-architecture.webp' %}" alt=""><span>PERSONAL<br>ROUTE</span></figure>
 </section>
 {% endblock %}

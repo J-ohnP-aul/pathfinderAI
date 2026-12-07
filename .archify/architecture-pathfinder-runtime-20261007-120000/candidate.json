@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "PathfinderAI Runtime Architecture",
+    "subtitle": "Django place-discovery web app with AI-powered recommendations",
+    "output": "pathfinder-runtime.html",
+    "quality_profile": "showcase",
+    "visual_preset": "classic",
+    "repository": {
+      "url": "https://github.com/J-ohnP-aul/pathfinderAI.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "4f599c4ba7efdafd3f467beada64538b64386fa1"
+    },
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": { "label": "Client", "visible": true },
+        "backend": { "label": "Django App", "visible": true },
+        "database": { "label": "Data Layer", "visible": true },
+        "cloud": { "label": "Hosting / Infra", "visible": true },
+        "security": { "label": "Auth / Security", "visible": true },
+        "external": { "label": "External APIs", "visible": true }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "userBrowser",
+      "type": "external",
+      "label": "User Browser",
+      "sublabel": "HTTPS requests",
+      "pos": [80, 320],
+      "size": [140, 60],
+      "icon": "person"
+    },
+    {
+      "id": "gunicorn",
+      "type": "cloud",
+      "label": "Gunicorn",
+      "sublabel": "WSGI server :8000",
+      "pos": [280, 320],
+      "size": [130, 60],
+      "sources": [
+        { "path": "render.yaml", "line": 7, "label": "startCommand" },
+        { "path": "requirements.txt", "line": 5, "label": "gunicorn dep" }
+      ]
+    },
+    {
+      "id": "djangoApp",
+      "type": "backend",
+      "label": "Django Application",
+      "sublabel": "config + core + accounts",
+      "pos": [480, 320],
+      "size": [150, 70],
+      "sources": [
+        { "path": "config/settings.py", "line": 47, "end_line": 55, "label": "INSTALLED_APPS" },
+        { "path": "config/urls.py", "line": 1, "end_line": 24, "label": "root URLconf" }
+      ]
+    },
+    {
+      "id": "coreViews",
+      "type": "backend",
+      "label": "Core Views",
+      "sublabel": "home, API endpoints",
+      "pos": [480, 180],
+      "size": [150, 60],
+      "sources": [
+        { "path": "core/views.py", "line": 25, "end_line": 90, "label": "home view" },
+        { "path": "core/views.py", "line": 96, "end_line": 118, "label": "nearby_places_api" },
+        { "path": "core/views.py", "line": 128, "end_line": 153, "label": "recommendations_api" }
+      ]
+    },
+    {
+      "id": "authSystem",
+      "type": "security",
+      "label": "Django Auth",
+      "sublabel": "login, register, logout",
+      "pos": [480, 460],
+      "size": [150, 60],
+      "sources": [
+        { "path": "accounts/views.py", "line": 10, "end_line": 39, "label": "auth views" },
+        { "path": "config/settings.py", "line": 59, "end_line": 66, "label": "auth middleware" }
+      ]
+    },
+    {
+      "id": "placeProvider",
+      "type": "backend",
+      "label": "Place Providers",
+      "sublabel": "Local, OSM, Ollama, Gemini",
+      "pos": [720, 180],
+      "size": [160, 70],
+      "sources": [
+        { "path": "core/views.py", "line": 17, "end_line": 23, "label": "provider selection" },
+        { "path": "core/place_service.py", "line": 30, "end_line": 286, "label": "provider classes" }
+      ]
+    },
+    {
+      "id": "recommendationSvc",
+      "type": "backend",
+      "label": "Recommendation Service",
+      "sublabel": "Multi-factor ranking",
+      "pos": [720, 320],
+      "size": [160, 60],
+      "sources": [
+        { "path": "core/recommendation_service.py", "line": 13, "end_line": 46, "label": "rank_recommendations" },
+        { "path": "core/views.py", "line": 53, "end_line": 78, "label": "used in home view" }
+      ]
+    },
+    {
+      "id": "llmService",
+      "type": "backend",
+      "label": "LLM Service",
+      "sublabel": "Ollama, Groq, Gemini summaries",
+      "pos": [720, 460],
+      "size": [160, 70],
+      "sources": [
+        { "path": "AI/ll_service.py", "line": 9, "end_line": 19, "label": "provider routing" },
+        { "path": "AI/ll_service.py", "line": 20, "end_line": 92, "label": "provider implementations" }
+      ]
+    },
+    {
+      "id": "userPrefs",
+      "type": "database",
+      "label": "User Preferences",
+      "sublabel": "UserPreference model",
+      "pos": [480, 600],
+      "size": [150, 60],
+      "sources": [
+        { "path": "core/models.py", "line": 5, "end_line": 30, "label": "UserPreference model" },
+        { "path": "core/forms.py", "line": 51, "end_line": 83, "label": "UserPreferenceForm" }
+      ]
+    },
+    {
+      "id": "database",
+      "type": "database",
+      "label": "Database",
+      "sublabel": "PostgreSQL / SQLite",
+      "pos": [280, 600],
+      "size": [130, 60],
+      "sources": [
+        { "path": "config/settings.py", "line": 93, "end_line": 99, "label": "DATABASES config" },
+        { "path": "render.yaml", "line": 31, "end_line": 35, "label": "Render PostgreSQL" }
+      ]
+    },
+    {
+      "id": "staticFiles",
+      "type": "cloud",
+      "label": "Static Files",
+      "sublabel": "WhiteNoise + collectstatic",
+      "pos": [280, 180],
+      "size": [130, 60],
+      "sources": [
+        { "path": "config/settings.py", "line": 141, "label": "STATICFILES_STORAGE" },
+        { "path": "requirements.txt", "line": 7, "label": "whitenoise dep" }
+      ]
+    },
+    {
+      "id": "osmApis",
+      "type": "external",
+      "label": "OpenStreetMap APIs",
+      "sublabel": "Overpass API + Nominatim",
+      "pos": [1020, 180],
+      "size": [160, 70],
+      "icon": "external",
+      "sources": [
+        { "path": "core/place_service.py", "line": 143, "label": "Overpass endpoint" },
+        { "path": "core/place_service.py", "line": 373, "end_line": 391, "label": "Nominatim geocoding" }
+      ]
+    },
+    {
+      "id": "ipGeolocation",
+      "type": "external",
+      "label": "IP Geolocation",
+      "sublabel": "ip-api.com",
+      "pos": [1020, 320],
+      "size": [140, 60],
+      "icon": "external",
+      "sources": [
+        { "path": "core/place_service.py", "line": 395, "end_line": 408, "label": "geocode_ip_location" },
+        { "path": "core/views.py", "line": 119, "end_line": 127, "label": "ip_geolocation_api" }
+      ]
+    },
+    {
+      "id": "llmProviders",
+      "type": "external",
+      "label": "LLM Providers",
+      "sublabel": "Ollama, Groq, Gemini",
+      "pos": [1020, 460],
+      "size": [160, 70],
+      "icon": "external",
+      "sources": [
+        { "path": "AI/ll_service.py", "line": 20, "end_line": 50, "label": "Ollama endpoint" },
+        { "path": "AI/ll_service.py", "line": 51, "end_line": 92, "label": "Gemini SDK" }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Django Application (Trusted Zone)",
+      "wraps": ["gunicorn", "djangoApp", "coreViews", "authSystem", "placeProvider", "recommendationSvc", "llmService", "staticFiles"],
+      "pad": 20
+    },
+    {
+      "kind": "security-group",
+      "label": "Auth Boundary",
+      "wraps": ["authSystem", "userPrefs"],
+      "pad": 12
+    },
+    {
+      "kind": "region",
+      "label": "External APIs (Untrusted)",
+      "wraps": ["osmApis", "ipGeolocation", "llmProviders"],
+      "pad": 16
+    },
+    {
+      "kind": "region",
+      "label": "Data Layer",
+      "wraps": ["database", "userPrefs"],
+      "pad": 12
+    }
+  ],
+  "connections": [
+    {
+      "id": "browser-to-gunicorn",
+      "from": "userBrowser",
+      "to": "gunicorn",
+      "label": "HTTPS",
+      "variant": "emphasis"
+    },
+    {
+      "id": "gunicorn-to-django",
+      "from": "gunicorn",
+      "to": "djangoApp",
+      "label": "WSGI"
+    },
+    {
+      "id": "django-to-coreViews",
+      "from": "djangoApp",
+      "to": "coreViews",
+      "label": "routes"
+    },
+    {
+      "id": "django-to-auth",
+      "from": "djangoApp",
+      "to": "authSystem",
+      "label": "auth middleware"
+    },
+    {
+      "id": "coreViews-to-placeProvider",
+      "from": "coreViews",
+      "to": "placeProvider",
+      "label": "nearby()",
+      "variant": "emphasis"
+    },
+    {
+      "id": "coreViews-to-recommendationSvc",
+      "from": "coreViews",
+      "to": "recommendationSvc",
+      "label": "rank_recommendations()",
+      "variant": "emphasis"
+    },
+    {
+      "id": "coreViews-to-llmService",
+      "from": "coreViews",
+      "to": "llmService",
+      "label": "generate_general_summary()"
+    },
+    {
+      "id": "coreViews-to-auth",
+      "from": "coreViews",
+      "to": "authSystem",
+      "label": "@login_required"
+    },
+    {
+      "id": "coreViews-to-userPrefs",
+      "from": "coreViews",
+      "to": "userPrefs",
+      "label": "preferences"
+    },
+    {
+      "id": "placeProvider-to-osm",
+      "from": "placeProvider",
+      "to": "osmApis",
+      "label": "Overpass / Nominatim",
+      "variant": "dashed"
+    },
+    {
+      "id": "placeProvider-to-ipGeo",
+      "from": "placeProvider",
+      "to": "ipGeolocation",
+      "label": "IP fallback",
+      "variant": "dashed"
+    },
+    {
+      "id": "llmService-to-llmProviders",
+      "from": "llmService",
+      "to": "llmProviders",
+      "label": "Ollama / Groq / Gemini",
+      "variant": "dashed"
+    },
+    {
+      "id": "django-to-database",
+      "from": "djangoApp",
+      "to": "database",
+      "label": "ORM"
+    },
+    {
+      "id": "auth-to-userPrefs",
+      "from": "authSystem",
+      "to": "userPrefs",
+      "label": "OneToOne User"
+    },
+    {
+      "id": "django-to-static",
+      "from": "djangoApp",
+      "to": "staticFiles",
+      "label": "collectstatic"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Primary Request Flow",
+      "items": [
+        "Browser → Gunicorn → Django → Core Views",
+        "Core Views → Place Provider (nearby places)",
+        "Core Views → Recommendation Service (ranking)",
+        "Core Views → LLM Service (AI summary)",
+        "Response → Browser"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Place Discovery Providers",
+      "items": [
+        "LocalPlaceProvider: 100+ hardcoded Nairobi places",
+        "OpenStreetMapPlaceProvider: Overpass API (amenity, tourism, leisure, shop)",
+        "OllamaPlaceProvider: Local LLM for live suggestions",
+        "GeminiPlaceProvider: Google Gemini for live suggestions",
+        "Configurable via PLACES_PROVIDER env var"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "AI Summary Providers",
+      "items": [
+        "Ollama: local llama3.2 (default)",
+        "Groq: llama-3.1-8b-instant (cloud, free tier)",
+        "Gemini: gemini-1.5-flash (cloud, free tier)",
+        "Configurable via LLM_PROVIDER env var",
+        "Graceful fallback to scored recommendations"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Auth & Personalization",
+      "items": [
+        "Django built-in auth (session-based)",
+        "UserPreference model: interests, budget, transport, time, companions, dietary, mobility",
+        "Preferences used in ranking (interest_score weight 0.35)",
+        "Profile page + REST API for preferences"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Security & Trust Boundaries",
+      "items": [
+        "Django app: trusted internal zone",
+        "External APIs: untrusted, responses validated",
+        "Auth boundary: login_required guards",
+        "DB layer: internal trusted storage",
+        "Production: HTTPS, HSTS, secure cookies"
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "Deployment (Render)",
+      "items": [
+        "Gunicorn WSGI server",
+        "PostgreSQL managed database",
+        "WhiteNoise static file serving",
+        "Env vars for all API keys",
+        "Health check at /health/"
+      ]
+    }
+  ]
+}

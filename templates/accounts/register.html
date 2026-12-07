@@ -1,11 +1,14 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Create your account — PathfinderAI{% endblock %}
 
 {% block content %}
 <section class="auth-section">
+  <div class="account-content">
   <header>
     <h1>Create your account</h1>
+    <p class="eyebrow"><strong>PATHFINDERAI</strong> / CREATE PROFILE</p>
     <p class="lede">An account keeps your preferences, so every search is already shaped for you.</p>
   </header>
   <form method="POST" class="auth-card">
@@ -25,5 +28,7 @@
     <button type="submit" class="primary-action">Create account</button>
     <p class="auth-foot">Already registered? <a href="{% url 'accounts:login' %}">Log in</a></p>
   </form>
+  </div>
+  <figure class="account-plate" aria-hidden="true"><img src="{% static 'img/urban-architecture.webp' %}" alt=""><span>START<br>EXPLORING</span></figure>
 </section>
 {% endblock %}

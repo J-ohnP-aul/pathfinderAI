@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Find places near you — PathfinderAI{% endblock %}
 
@@ -7,11 +8,12 @@
 {% endblock %}
 
 {% block content %}
-<section class="tool-hero">
-  <div class="wrap">
+<section class="tool-hero" aria-labelledby="discover-title">
+  <div class="wrap discovery-layout">
+    <div class="discovery-panel">
     <header class="discover-intro">
-      <p class="eyebrow"><strong>Nairobi</strong> &middot; day-trip finder</p>
-      <h1>Find your next place in Nairobi</h1>
+      <h1 id="discover-title">Find your next <em>place.</em></h1>
+      <p class="eyebrow"><strong>NAIROBI</strong><span aria-hidden="true"> / </span>DAY-TRIP FINDER</p>
       <p class="lede">Say where you're starting, what you can spend, and how long you have — PathfinderAI ranks the places that fit and draws them on one map.</p>
     </header>
 
@@ -63,6 +65,12 @@
       </div>
     </div>
     </form>
+    </div>
+    <figure class="architecture-plate" aria-hidden="true">
+      <img src="{% static 'img/urban-architecture.webp' %}" alt="" fetchpriority="high">
+      <span class="plate-index">CITY STUDY <b>01</b></span>
+      <span class="plate-word">NAIROBI</span>
+    </figure>
   </div>
 </section>
 

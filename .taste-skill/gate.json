@@ -1,0 +1,547 @@
+{
+ "start": "2026-11-22T17:27:57.813Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-11-22T18:14:19.094Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 8,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-22T18:15:02.430Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 8,
+   "round": 1,
+   "reused": true,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-22T18:15:31.777Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 8,
+   "round": 1,
+   "reused": true,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-22T18:17:00.127Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 6,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-22T18:19:10.568Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 5,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "dir": "/home/noble/Desktop/python/pathfinderAI",
+  "kind": "software",
+  "start": "2026-11-22T17:27:57.813Z",
+  "by": "start.mjs",
+  "url": "http://127.0.0.1:8031/?v=7",
+  "category": "day-trip place discovery around Nairobi",
+  "primary": "Find places"
+ },
+ "manual": true,
+ "roundKey": "900bd0a983acdd1a:e174308c",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "900bd0a983acdd1a",
+ "page": "http://127.0.0.1:8031/?v=7",
+ "found": {
+  "fails": [
+   {
+    "check": "no-visual",
+    "where": "main#main > section.tool-hero \"Find your next place in Nairobi\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "main#main > section.tool-hero \"Find your next place in Nairobi\""
+    ]
+   },
+   {
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "moment-none"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "footer.site-footer.closing \"PathfinderAI — day-trip finder for Nairo\"",
+    "msg": "the section is 109px tall (0.1 screens), 791px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "footer.site-footer.closing \"PathfinderAI — day-trip finder for Nairo\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "main#main > section.results-section \"What's nearby Run another search\"",
+    "msg": "the section is 157px tall (0.2 screens), 743px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "main#main > section.results-section \"What's nearby Run another search\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "h2#results-heading \"What's nearby\"",
+    "msg": "the screen at scroll 362px (the top of section 2) shows 163px of section 2 and the heading of section 2 whole and the content of 3 sections, over 24px each beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "h2#results-heading \"What's nearby\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#main > section.tool-hero > div.wrap \"Nairobi · day-trip finder Find your next\"",
+    "msg": "the hero's .wrap holds 2 children, 0 of them .hero-text: one .hero-text and at most one strip (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#main > section.tool-hero > div.wrap \"Nairobi · day-trip finder Find your next\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "input#id_location_name",
+    "msg": "a box over half the container wide runs 80-1192px, not on the container's lines at 80-1360px (SR-6)",
+    "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "input#id_location_name"
+    ]
+   },
+   {
+    "check": "screen-short",
+    "where": "section.results-section section.results-section \"What's nearby Run another search\"",
+    "msg": "157px tall; one screen under the nav is 900px",
+    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-short"
+    ],
+    "wheres": [
+     "section.results-section section.results-section \"What's nearby Run another search\""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "section.results-section section.results-section \"What's nearby Run another search\"",
+    "msg": "157px, 0.17 screens; a section is exactly one or two (--h)",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "section.results-section section.results-section \"What's nearby Run another search\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "section.results-section section.results-section \"What's nearby Run another search\"",
+    "msg": "framed, 109px of the footer shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "section.results-section section.results-section \"What's nearby Run another search\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "nav",
+    "where": "header.site-header.nav > div.wrap.header-row > a.brand \"P PathfinderAI\"",
+    "msg": "the nav is lopsided: its first item starts 10px inside the content's edge (80px), while its last ends on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headings",
+    "where": "h2#results-heading \"What's nearby\"",
+    "msg": "\"What's nearby\" names no product, part, place or section (the one brand line a page may have)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "button#use-location \"Use my location\"",
+    "msg": "\"Use my location\" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: \"Run another search\")",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "the main action \"Find places\" does not read word for word the same in the closing section",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "main#main > section.tool-hero \"Find your next place in Nairobi\"",
+    "msg": "45% of the section is empty: 272px above its first content, 15% beside content that covers under half the container, in its 868px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks og:title, og:description, og:image, twitter:card: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "form-fields",
+    "where": "input#id_location_name",
+    "msg": "the name field lacks autocomplete=\"name\": the phone shows the wrong keyboard and nothing fills it in",
+    "fix": "give each field its type, autocomplete and inputmode, never block paste or disable the button before a submit, and add the status line (references/system.md, Forms)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "form-fields",
+    "where": "form#discovery-form",
+    "msg": "the form has no status line (role=\"status\"): sending, sent and errors are never read out",
+    "fix": "give each field its type, autocomplete and inputmode, never block paste or disable the button before a submit, and add the status line (references/system.md, Forms)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "header.site-header.nav > div.wrap.header-row > a.brand \"P PathfinderAI\"",
+    "msg": "a 138x30px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "header.site-header.nav > div.wrap.header-row > nav > a:nth-of-type(1) \"Register\"",
+    "msg": "a 55x22px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "header.site-header.nav > div.wrap.header-row > nav > a.nav-cta \"Log in\"",
+    "msg": "a 73x38px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-styles",
+    "where": "button#run-again \"Run another search\"",
+    "msg": "on the phone 2 buttons run the full width of their column, but  \"Run another search\" is 187px of 359px: one action in two sizes",
+    "fix": "give every button the same width rule on the phone: all full width, or all at their own width",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 60,
+   "layout": 14
+  }
+ },
+ "open": [
+  {
+   "check": "section-height",
+   "where": "footer.site-footer.closing \"PathfinderAI — day-trip finder for Nairo\"",
+   "msg": "the section is 109px tall (0.1 screens), 791px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "footer.site-footer.closing \"PathfinderAI — day-trip finder for Nairo\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "h2#results-heading \"What's nearby\"",
+   "msg": "the screen at scroll 362px (the top of section 2) shows 163px of section 2 and the heading of section 2 whole and the content of 3 sections, over 24px each beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "h2#results-heading \"What's nearby\""
+   ]
+  },
+  {
+   "check": "screen-short",
+   "where": "section.results-section section.results-section \"What's nearby Run another search\"",
+   "msg": "157px tall; one screen under the nav is 900px",
+   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-short"
+   ],
+   "wheres": [
+    "section.results-section section.results-section \"What's nearby Run another search\""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "section.results-section section.results-section \"What's nearby Run another search\"",
+   "msg": "157px, 0.17 screens; a section is exactly one or two (--h)",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "section.results-section section.results-section \"What's nearby Run another search\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "section.results-section section.results-section \"What's nearby Run another search\"",
+   "msg": "framed, 109px of the footer shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "section.results-section section.results-section \"What's nearby Run another search\""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "no-visual",
+   "where": "main#main > section.tool-hero \"Find your next place in Nairobi\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "main#main > section.tool-hero \"Find your next place in Nairobi\""
+   ],
+   "reason": "The hero's visual is the product's own live UI — the discovery brief form; a decorative mock or photo would be filler on a tool."
+  },
+  {
+   "check": "moment-none",
+   "where": "(the page)",
+   "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+   "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "moment-none"
+   ],
+   "wheres": [
+    "(the page)"
+   ],
+   "reason": "Server-rendered tool page: its dealt moment is the inverse AI summary dispatch strip, which renders only after a search runs."
+  },
+  {
+   "check": "section-height",
+   "where": "main#main > section.results-section \"What's nearby Run another search\"",
+   "msg": "the section is 157px tall (0.2 screens), 743px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "main#main > section.results-section \"What's nearby Run another search\""
+   ],
+   "reason": "Results section is intentionally sparse before a search; a real search fills it with ranked rows, map and AI summary."
+  },
+  {
+   "check": "container-edges",
+   "where": "main#main > section.tool-hero > div.wrap \"Nairobi · day-trip finder Find your next\"",
+   "msg": "the hero's .wrap holds 2 children, 0 of them .hero-text: one .hero-text and at most one strip (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#main > section.tool-hero > div.wrap \"Nairobi · day-trip finder Find your next\""
+   ],
+   "reason": "The tool hero intentionally holds the intro and the discovery form: for an app page the product's own UI leads, not a marketing text block."
+  },
+  {
+   "check": "container-edges",
+   "where": "input#id_location_name",
+   "msg": "a box over half the container wide runs 80-1192px, not on the container's lines at 80-1360px (SR-6)",
+   "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "input#id_location_name"
+   ],
+   "reason": "The location input shares a deliberate split row with its GPS action button; the pair spans the container lines together."
+  }
+ ],
+ "warnCount": 12,
+ "at": "2026-11-22T18:19:10.568Z",
+ "openTold": true
+}
