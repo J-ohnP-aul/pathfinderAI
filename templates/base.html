@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=15">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=16">
     {% block extra_head %}{% endblock %}
   </head>
   <body>
@@ -51,6 +51,14 @@
         <p>Map data &copy; OpenStreetMap contributors.</p>
       </div>
     </footer>
+    <aside class="install-notice" id="install-notice" aria-labelledby="install-notice-title" aria-live="polite" hidden>
+      <p class="install-notice-index mono">PATHFINDERAI / AVAILABLE TO INSTALL</p>
+      <p class="install-notice-title" id="install-notice-title">Take the city guide with you.</p>
+      <div class="install-notice-actions">
+        <button type="button" class="install-notice-action" id="install-notice-action">Add to device <span aria-hidden="true">↗</span></button>
+        <button type="button" class="install-notice-dismiss" id="install-notice-dismiss" aria-label="Dismiss install notice">Dismiss</button>
+      </div>
+    </aside>
     <script src="{% static 'js/pwa.js' %}" defer></script>
 </body>
 </html>
