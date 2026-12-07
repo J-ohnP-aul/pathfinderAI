@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=13">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=14">
     {% block extra_head %}{% endblock %}
   </head>
   <body>
@@ -21,6 +21,10 @@
         <a class="skip-link" href="#main">Skip to content</a>
         <a class="brand" href="{% url 'core:home' %}"><span class="brand-mark" aria-hidden="true">P</span><span>Pathfinder<span class="brand-light">AI</span></span></a>
         <nav aria-label="Primary">
+          <span class="install-control">
+            <button type="button" class="install-app-button" id="install-app">Install app</button>
+            <span class="install-help" id="install-help" role="status" aria-live="polite" hidden></span>
+          </span>
           {% if user.is_authenticated %}
             <span class="nav-user">Signed in as <strong>{{ user.username }}</strong></span>
             <a href="{% url 'core:profile-preferences' %}"{% if request.resolver_match.url_name == 'profile-preferences' %} aria-current="page"{% endif %}>Preferences</a>

@@ -130,5 +130,4 @@ def generate_gemini_summary(context: dict, recommendations: list[dict]) -> tuple
     except Exception as error:
         if 'RESOURCE_EXHAUSTED' in str(error) or '429' in str(error):
             return None, 'Gemini free-tier quota is exhausted; showing scored recommendations.'
-        error_name = type(error).__name__
-        return None, f'Gemini request failed ({error_name}); showing scored recommendations.'
+        return None, 'AI summary unavailable; showing scored recommendations.'

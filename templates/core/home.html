@@ -79,7 +79,7 @@
     <div id="current-location-map" class="discovery-map" style="display: none;"></div>
     {% if map_data %}
       {{ map_data|json_script:"discovery-map-data" }}
-      <iframe id="map-fallback" class="discovery-map map-fallback" title="OpenStreetMap map of your search area" loading="lazy" referrerpolicy="no-referrer" data-src="{{ map_data.iframe_url }}" hidden></iframe>
+      <iframe id="map-fallback" class="discovery-map map-fallback" title="OpenStreetMap map of your search area" loading="lazy" referrerpolicy="no-referrer" src="{{ map_data.iframe_url }}"></iframe>
       <div class="map-foot">
         <a class="mono" href="{{ map_data.iframe_url }}">View this map on OpenStreetMap</a>
       </div>
@@ -157,6 +157,7 @@
       return;
     }
 
+    if (mapFallback) mapFallback.hidden = true;
     mapContainer.style.display = 'block';
     currentMap = L.map('current-location-map').setView([latitude, longitude], 13);
     const tiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
@@ -177,7 +178,6 @@
 
   function showMapFallback() {
     if (!mapFallback) return;
-    mapFallback.src = mapFallback.dataset.src;
     mapFallback.hidden = false;
     if (mapContainer) mapContainer.style.display = 'none';
   }
