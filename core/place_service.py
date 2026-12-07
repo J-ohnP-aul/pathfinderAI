@@ -246,7 +246,10 @@ class GeminiPlaceProvider:
     """Use Gemini for live place suggestions, with a local fallback."""
 
     def __init__(self, fallback: PlaceProvider | None = None):
-        self.fallback = fallback or OpenStreetMapPlaceProvider()
+        self.fallback = fallback or FallbackPlaceProvider(
+            LocalPlaceProvider(),
+            OpenStreetMapPlaceProvider(),
+        )
 
     def nearby(self, latitude: float, longitude: float, radius_km: float = 15) -> list[Place]:
         api_key = os.getenv('GEMINI_API_KEY')

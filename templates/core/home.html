@@ -79,6 +79,7 @@
     <div id="current-location-map" class="discovery-map" style="display: none;"></div>
     {% if map_data %}
       {{ map_data|json_script:"discovery-map-data" }}
+      <iframe id="map-fallback" class="discovery-map map-fallback" title="OpenStreetMap map of your search area" loading="lazy" referrerpolicy="no-referrer" data-src="{{ map_data.iframe_url }}" hidden></iframe>
       <div class="map-foot">
         <a class="mono" href="{{ map_data.iframe_url }}">View this map on OpenStreetMap</a>
       </div>
@@ -142,23 +143,43 @@
   const locationNameInput = document.getElementById('id_location_name');
   const form = document.getElementById('discovery-form');
   const mapContainer = document.getElementById('current-location-map');
+  const mapFallback = document.getElementById('map-fallback');
   let currentMap = null;
   let currentMarker = null;
   let placeMarkers = [];
 
   function initLeafletMap(latitude = -1.2833, longitude = 36.8167) {
-    if (!mapContainer || typeof L === 'undefined') {
+    if (!mapContainer) {
+      return;
+    }
+    if (typeof L === 'undefined') {
+      showMapFallback();
       return;
     }
 
     mapContainer.style.display = 'block';
     currentMap = L.map('current-location-map').setView([latitude, longitude], 13);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    const tiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
       attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
       subdomains: 'abcd',
       maxZoom: 19
     }).addTo(currentMap);
+    let tileLoaded = false;
+    tiles.on('tileload', () => { tileLoaded = true; });
+    tiles.on('tileerror', () => {
+      if (!tileLoaded) showMapFallback();
+    });
+    window.setTimeout(() => {
+      if (!tileLoaded) showMapFallback();
+    }, 8000);
     currentMarker = L.marker([latitude, longitude]).addTo(currentMap);
+  }
+
+  function showMapFallback() {
+    if (!mapFallback) return;
+    mapFallback.src = mapFallback.dataset.src;
+    mapFallback.hidden = false;
+    if (mapContainer) mapContainer.style.display = 'none';
   }
 
   function updateLeafletMap(latitude, longitude) {

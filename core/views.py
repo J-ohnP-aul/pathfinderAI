@@ -1,9 +1,14 @@
 import json
+import hashlib
 from urllib.parse import urlencode
+from pathlib import Path
 
+from django.conf import settings
+from django.contrib.staticfiles.storage import staticfiles_storage
 from django.contrib.auth.decorators import login_required
-from django.http import JsonResponse
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render, redirect
+from django.template.loader import render_to_string
 from django.views.decorators.http import require_http_methods
 
 from .forms import DiscoveryForm, UserPreferenceForm
@@ -13,6 +18,62 @@ import os
 from .place_service import GeminiPlaceProvider, OllamaPlaceProvider, OpenStreetMapPlaceProvider, LocalPlaceProvider, FallbackPlaceProvider, discover_places, geocode_ip_location, PlaceProvider
 from .recommendation_service import rank_recommendations
 from AI.ll_service import generate_general_summary
+
+
+PWA_STATIC_ASSETS = (
+    'css/style.css',
+    'img/urban-architecture.webp',
+    'img/icons/app-icon-maskable-192.png',
+    'img/icons/app-icon-maskable-512.png',
+    'img/icons/apple-touch-icon.png',
+    'js/pwa.js',
+)
+
+
+def pwa_manifest(request):
+    icon_192 = staticfiles_storage.url('img/icons/app-icon-maskable-192.png')
+    icon_512 = staticfiles_storage.url('img/icons/app-icon-maskable-512.png')
+    manifest = {
+        'id': '/',
+        'name': 'PathfinderAI — Day-trip finder for Nairobi',
+        'short_name': 'PathfinderAI',
+        'description': 'Find nearby places in and around Nairobi.',
+        'start_url': '/',
+        'scope': '/',
+        'display': 'standalone',
+        'background_color': '#F2F0EB',
+        'theme_color': '#080808',
+        'lang': 'en',
+        'icons': [
+            {'src': icon_192, 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any maskable'},
+            {'src': icon_512, 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'},
+        ],
+    }
+    response = JsonResponse(manifest, content_type='application/manifest+json')
+    response['Cache-Control'] = 'public, max-age=3600'
+    return response
+
+
+def service_worker(request):
+    worker_path = Path(settings.BASE_DIR) / 'static' / 'js' / 'service-worker.js'
+    worker_source = worker_path.read_text(encoding='utf-8')
+    asset_urls = [staticfiles_storage.url(path) for path in PWA_STATIC_ASSETS]
+    offline_html = render_to_string('core/offline.html', request=request)
+    cache_material = '\n'.join([*asset_urls, offline_html])
+    cache_version = hashlib.sha256(cache_material.encode('utf-8')).hexdigest()[:12]
+    worker_source = worker_source.replace('__PRECACHE_ASSET_URLS__', json.dumps(asset_urls))
+    worker_source = worker_source.replace('__CACHE_VERSION__', cache_version)
+    response = HttpResponse(worker_source, content_type='application/javascript; charset=utf-8')
+    response['Cache-Control'] = 'no-cache'
+    response['Service-Worker-Allowed'] = '/'
+    return response
+
+
+def offline_page(request):
+    return HttpResponse(
+        render_to_string('core/offline.html', request=request),
+        content_type='text/html; charset=utf-8',
+    )
 
 provider_name = os.getenv('PLACES_PROVIDER', 'local').lower()
 if provider_name == 'gemini':

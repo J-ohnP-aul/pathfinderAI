@@ -1,10 +1,13 @@
 from django.urls import path
 
-from .views import answer, health, home, ip_geolocation_api, nearby_places_api, preferences_api, profile_preferences, recommendations_api
+from .views import answer, health, home, ip_geolocation_api, nearby_places_api, offline_page, pwa_manifest, preferences_api, profile_preferences, recommendations_api, service_worker
 
 app_name = 'core'
 
 urlpatterns = [
+  path('manifest.webmanifest', pwa_manifest, name='pwa-manifest'),
+  path('sw.js', service_worker, name='service-worker'),
+  path('offline/', offline_page, name='offline'),
   path('', home, name='home'),
   path('health/', health, name='health'),
   path('answer/', answer, name='answer'),

@@ -26,7 +26,7 @@ Make the existing Django site installable as a PWA and give visitors a useful pu
 
 ## Implementation scope
 
-Add manifest metadata and install icons, a root-scoped worker registration, a public offline route/page, and a service worker with an explicit static asset allowlist and network-only navigation handling. Include update-safe cache versioning and an accessible retry/home action. Keep all service worker responses same-origin.
+Add manifest metadata and install icons, a root-scoped worker registration, a public offline route/page, and a service worker with an explicit static asset allowlist and network-only navigation handling. Derive the icon artwork from the uploaded architectural photograph: grayscale crop, signal-red block, and off-white P mark; keep the mark inside the safe area in the maskable version. Include update-safe cache versioning and an accessible retry/home action. Keep all service worker responses same-origin.
 
 ## Acceptance
 

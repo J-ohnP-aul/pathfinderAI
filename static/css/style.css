@@ -103,6 +103,8 @@ button:disabled { cursor: wait; opacity: .65; transform: none; }
 /* Map + recommendations */
 .map-section { padding-top: 34px; }
 .discovery-map { min-height: 430px; border: 1px solid var(--black); filter: grayscale(.85) contrast(1.04); }
+.map-fallback { display: block; width: 100%; background: var(--concrete, #BDBDBD); }
+.map-fallback[hidden] { display: none; }
 .map-foot { display: flex; justify-content: flex-end; padding-top: 9px; color: var(--gray); font: .7rem var(--font-mono); }
 .map-foot a { text-decoration-color: var(--red); }
 .results-section { margin-top: 44px; padding: 36px 0 64px; background: var(--black); color: var(--paper); }
